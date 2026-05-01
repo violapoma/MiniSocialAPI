@@ -1,0 +1,19 @@
+Controllers/
+  UserController.cs
+  PostController.cs
+  StoryController.cs
+
+Services/
+  UserService.cs
+  PostService.cs
+  StoryService.cs
+
+Models/
+  CreateUserRequest.cs
+  CreatePostRequest.cs
+  CreateStoryRequest.cs
+
+Middleware/
+  ExceptionMiddleware.cs
+  LoggingMiddleware.cs
+
