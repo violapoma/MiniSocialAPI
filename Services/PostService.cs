@@ -1,12 +1,49 @@
+using Microsoft.EntityFrameworkCore;
+
 public class PostService
 {
-  private static readonly List<string> _posts = new();
-  public void Create(int userId, string content)
+  private readonly AppDbContext _db;
+  public PostService(AppDbContext db) { _db = db; }
+  public List<Post> GetAll()
   {
-    _posts.Add($"User: {userId}, Content: {content}");
+    return _db.Posts.ToList();
   }
-  public List<string> GetAll()
+  public Post? GetPostById(int id)
   {
-    return _posts;
+    return _db.Posts.FirstOrDefault(p => p.Id == id);
+  }
+  public List<Post> GetByUser(int id)
+  {
+    return _db.Posts.Where(p => p.UserId == id).ToList();
+  }
+  public Post Create(int userId, string content)
+  {
+    var post = new Post
+    {
+      UserId = userId,
+      Content = content
+    };
+
+    _db.Posts.Add(post);
+    _db.SaveChanges();
+
+    return post;
+  }
+  public bool Update(int postId, string content)
+  {
+    var post = _db.Posts.FirstOrDefault(p => p.Id == postId);
+    if (post == null) return false;
+    post.Content = content;
+    _db.SaveChanges();
+    return true;
+  }
+
+  public bool Delete(int postId)
+  {
+    var post = _db.Posts.FirstOrDefault(p => p.Id == postId);
+    if (post == null) return false;
+    _db.Posts.Remove(post);
+    _db.SaveChanges();
+    return true;
   }
 }
